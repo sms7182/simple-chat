@@ -10,7 +10,7 @@ type Tx = mpsc::Sender<Vec<u8>>;
 
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:9000").unwrap();
-
+    
     let connections: Arc<Mutex<HashMap<String, Tx>>> = Arc::new(Mutex::new(HashMap::new()));
     let conversation: Arc<Mutex<HashMap<String, HashMap<String, Vec<Message>>>>> =
         Arc::new(Mutex::new(HashMap::new()));
